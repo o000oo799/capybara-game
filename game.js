@@ -26,6 +26,59 @@ const chips=stakes.map((n,i)=>{
   $('chips').append(b);
   return b;
 });
+// Each lane has its own passing vehicle and a separate stopping point.
+const lanes=coins.map((coin,i)=>{
+  const lane=document.createElement('div');
+  lane.className='lane';
+  lane.style.setProperty('--n',i);
+  lane.style.setProperty('--delay',[-1.2,-2.05,-.2,-1.7,-.85,-2.6,-.4][i]+'s');
+  lane.style.setProperty('--duration',[3.4,2.7,3.8,3.1,2.9,3.6,3.2][i]+'s');
+  const model=[0,1,3,2,1,0,3][i];
+  lane.innerHTML='<div class="passing"><div class="car model'+model+'"></div></div>'+
+    '<div class="stopped car model'+model+'"></div>'+
+    '<div class="gate"><span>×'+rates[i].toFixed(2)+'</span></div><div class="bus"></div>';
+  $('road').append(lane);
+  return lane;
+});
+let position=0;
+function moveTo(n){
+  position=n;
+  const shift=Math.max(0,n-2)*16.05;
+  $('world').classList.toggle('moved',n>2);
+  $('world').style.translate=-shift+'cqw 0';
+  $('hero').style.translate=(n?18.85+(n-1)*16.05-shift:0)+'cqw 0';
+}
+function resetScene(){
+  $('game').classList.remove('lost','paid');
+  $('hero').classList.remove('running','fall');
+  for(const lane of lanes)lane.className='lane';
+  for(const coin of coins)coin.classList.remove('gold','hole');
+  moveTo(0);
+}
+async function crossLane(safe){
+  const lane=lanes[step], coin=coins[step];
+  lane.classList.add('clear');
+  await wait(180);
+  if(step)coins[step-1].classList.add('gold');
+  $('hero').classList.add('running');
+  moveTo(step+1);
+  if(!safe)lane.classList.add('collision');
+  await wait(510);
+  $('hero').classList.remove('running');
+  if(safe){
+    lane.classList.add('safe');
+    step++;
+    paint();
+    await wait(310);
+  }else{
+    coin.classList.add('hole');
+    $('hero').classList.add('fall');
+    $('game').classList.add('lost');
+    $('message').innerHTML='ТЫ ПРОИГРАЛ<strong>0 ₽</strong>';
+    await wait(870);
+  }
+}
+
 function paint(){
   const locked=active||busy;
   $('cash').textContent=money(balance);
@@ -44,12 +97,8 @@ function paint(){
   chips.forEach((b,i)=>{b.disabled=locked;b.setAttribute('aria-pressed',String(i===selected))});
   coins.forEach((c,i)=>{
     c.classList.toggle('past',i<step);
-    c.classList.toggle('next',i===step);
+    c.classList.toggle('next',i===step && (active || !position));
   });
-  const shift=Math.max(0,step-2)*16.05;
-  $("world").classList.toggle("moved",step>2);
-  $('world').style.translate=-shift+'cqw 0';
-  $('hero').style.translate=(step?18.85+(step-1)*16.05-shift:0)+'cqw 0';
 }
 function stopAuto(){clearTimeout(timer);auto=false}
 function finish(payout){
@@ -58,7 +107,11 @@ function finish(payout){
   balance+=payout;
   history.unshift({stake:stake(),step,payout});
   active=false;
-  $('message').textContent=payout?'Выплата +'+money(payout):'Переход не удался · −'+money(stake());
+  if(payout){
+    $('game').classList.add('paid');
+    $('message').innerHTML='ВЫИГРЫШ<strong>+'+money(payout)+'</strong>';
+    coins[step-1].classList.add('gold');
+  }
   paint();
 }
 function dice(){return Math.floor(Math.random()*6)}
@@ -68,11 +121,13 @@ async function advance(){
   if(!active){
     if(balance<stake()){busy=false;stopAuto();paint();return panel('wallet')}
     balance-=stake();
+    const wasPlaying=position>0;
     step=0;
+    resetScene();
     active=true;
     $('message').textContent='';
     paint();
-    await wait(400);
+    await wait(wasPlaying?540:180);
   }
   paint();
   const a=dice(),b=dice();
@@ -81,19 +136,15 @@ async function advance(){
     await wait(70);
   }
   $('dice').textContent=faces[a]+faces[b];
-  if(a+b+2<6){
-    busy=false;
+  const safe=a+b+2>=6;
+  await crossLane(safe);
+  busy=false;
+  if(!safe){
     finish(0);
     step=0;
     paint();
     return;
   }
-  step++;
-  $('hero').classList.add('hop');
-  paint();
-  await wait(600);
-  $('hero').classList.remove('hop');
-  busy=false;
   if(step===rates.length)return finish(value(step-1));
   paint();
   if(auto)timer=setTimeout(advance,1400);
