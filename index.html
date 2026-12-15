@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Капибара · Семь шагов</title>
+<link rel="stylesheet" href="style.css"><script defer src="game.js"></script>
+</head><body>
+<main id="game">
+<div id="world"><div class="park"><div></div></div><div class="road" id="road"></div></div>
+<div id="hero"><div></div></div>
+<header><div class="left"><b>Демо-игра <i></i></b><button data-do="rules">Правила игры ⓘ</button></div>
+<div class="stats glass"><div>Коэф.<strong id="rate"></strong></div><div>Бросок<strong id="dice"></strong></div><button class="seal" data-do="rules" aria-label="Правила"></button></div>
+<div class="right"><button data-do="wallet" class="glass" aria-label="Демо-баланс"><span id="cash"></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19V4h17v16H4L3 4l12 9v9L3 14"/><circle cx="18" cy="12" r="1"/></svg></button><button class="glass icon" data-do="menu" aria-label="Меню">☰</button><button class="glass icon" data-do="full" aria-label="Полный экран">⛶</button></div></header>
+<output id="message" aria-live="polite"></output>
+<footer>
+<section class="bet glass"><div><button data-do="dec" aria-label="Уменьшить ставку">−</button><b id="stake"></b><button data-do="inc" aria-label="Увеличить ставку">+</button></div><div id="chips"></div></section>
+<section class="info glass">Шагов<b id="steps"></b></section>
+<section class="info glass">Возможный выигрыш<b id="potential"></b></section>
+<button id="take" data-do="take">ЗАБРАТЬ<span></span></button>
+<button id="go" data-do="go">СТАРТ</button>
+<button id="auto" data-do="auto" aria-label="Автошаги">Ⓐ</button>
+</footer>
+<dialog id="modal"><button class="close" data-do="close" aria-label="Закрыть">×</button><h2></h2><article></article></dialog>
+</main></body></html>
