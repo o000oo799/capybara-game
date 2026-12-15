@@ -47,6 +47,7 @@ function paint(){
     c.classList.toggle('next',i===step);
   });
   const shift=Math.max(0,step-2)*16.05;
+  $("world").classList.toggle("moved",step>2);
   $('world').style.translate=-shift+'cqw 0';
   $('hero').style.translate=(step?18.85+(step-1)*16.05-shift:0)+'cqw 0';
 }
