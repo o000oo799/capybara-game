@@ -7,7 +7,7 @@ button:enabled:active{scale:.97}
 button:focus-visible{outline:2px solid #fff}
 main{width:min(100vw,177.78dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;background:#403649;isolation:isolate}
 #world{position:absolute;inset:0;transition:translate .58s ease-in-out}
-.park,.road,.coin,#hero div{background-image:url(park.png);background-size:102.56cqw 58.89cqw;background-repeat:no-repeat}
+.park,.road,#hero div{background-image:url(park.png);background-size:102.56cqw 58.89cqw;background-repeat:no-repeat}
 .park{position:absolute;inset:0 auto 0 0;width:28.9cqw;background-position:-.85cqw -.98cqw}
 .park:before,.park:after{content:'';position:absolute;left:0;width:100%;height:100%;background:inherit}
 .park:before{clip-path:polygon(0 3%,26% 3%,26% 11%,0 11%,0 3%,28% 3%,96% 3%,96% 10%,28% 10%);background-position:-.85cqw -5.9cqw}
@@ -15,10 +15,6 @@ main{width:min(100vw,177.78dvh);aspect-ratio:16/9;position:relative;overflow:hid
 .road{position:absolute;left:28.85cqw;top:0;width:145cqw;bottom:0;background:#403649 url(park.png) -30.71cqw -11.2cqw/102.56cqw 58.89cqw no-repeat;background-image:repeating-linear-gradient(125deg,#ffffff04 0 .11cqw,transparent .11cqw .33cqw)}
 .road:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 15.6cqw,#dedbe0 15.6cqw 16.5cqw) -15.6cqw 0/16.05cqw 100%;mask:repeating-linear-gradient(black 0 5.12cqw,transparent 5.12cqw 10.22cqw)}
 .road:after{content:'';position:absolute;inset:0 auto 0 -.49cqw;width:.77cqw;background:#b8abc3}
-.coin{position:absolute;top:24.83cqw;left:calc(4.14cqw + var(--n)*16.05cqw);width:7.94cqw;aspect-ratio:1;border-radius:50%;background-position:-33.88cqw -25.9cqw;box-shadow:0 0 1.7cqw #f7b76c66,0 .35cqw .5cqw #211925;display:grid;place-items:center;transition:opacity .25s,scale .25s}
-.coin b{font-size:1.75cqw;text-align:center;width:5.7cqw;background:linear-gradient(#785a51,#71534b,#785c56);box-shadow:0 0 .45cqw #60493c;text-shadow:0 .1cqw .2cqw #221726;border-radius:.5cqw}
-.coin.past{opacity:.17;scale:.7}
-.coin.next{box-shadow:0 0 2cqw #ffcc78,inset 0 0 .2cqw .16cqw #ffeab1}
 #hero{position:absolute;left:12.9cqw;top:24.4cqw;width:10.4cqw;height:7.5cqw;transition:translate .58s ease-in-out;filter:drop-shadow(.15cqw .45cqw .35cqw #25112499)}
 #hero div{width:100%;height:100%;background-position:-13.71cqw -25.35cqw;clip-path:polygon(3% 35%,10% 22%,26% 9%,43% 7%,63% 14%,70% 9%,76% 1%,80% 6%,85% 4%,98% 22%,97% 37%,91% 43%,80% 43%,78% 55%,71% 64%,73% 80%,81% 93%,73% 94%,65% 82%,60% 93%,52% 93%,53% 74%,42% 76%,32% 83%,35% 97%,23% 94%,20% 85%,16% 94%,8% 93%,12% 72%,4% 61%)}
 #hero.hop div{animation:hop .58s ease-in-out}
@@ -71,7 +67,7 @@ article button,article p.entry{display:block;width:100%;background:#ffffff12;mar
 /* Traffic atlas from the supplied recording. Lanes scroll with the world. */
 #world{width:175cqw;transition:translate .51s cubic-bezier(.36,.03,.35,1)}
 .lane{position:absolute;inset:0 auto 0 calc(.1cqw + var(--n)*16.05cqw);width:16.05cqw;pointer-events:none}
-.car,.bus,.gate,.coin.gold:before,#hero div{background-image:url(traffic.jpg);background-repeat:no-repeat}
+.car,.bus,.gate,#hero div{background-image:url(traffic.jpg);background-repeat:no-repeat}
 .car,.bus{position:absolute;left:2.1cqw;top:0;width:11.85cqw;height:20.82cqw;background-size:500% auto;filter:brightness(1.2);clip-path:polygon(24% 1%,50% 0,77% 1%,86% 4%,91% 13%,92% 57%,99% 56%,99% 60%,91% 62%,90% 87%,85% 94%,75% 98%,50% 99%,25% 98%,15% 94%,10% 87%,9% 62%,1% 59%,1% 56%,9% 57%,10% 13%,15% 4%)}
 .model0{background-position:0 0}.model1{background-position:25% 0}.model2{background-position:50% 0}
 .model3{background-position:75% 0;clip-path:polygon(22% 1%,78% 1%,88% 5%,92% 16%,98% 17%,98% 49%,91% 50%,91% 65%,99% 66%,99% 70%,91% 71%,89% 93%,80% 98%,21% 98%,11% 93%,9% 71%,1% 70%,1% 66%,9% 65%,9% 50%,2% 49%,2% 17%,8% 16%,12% 5%)}
@@ -88,13 +84,7 @@ article button,article p.entry{display:block;width:100%;background:#ffffff12;mar
 .gate span{position:absolute;bottom:100%;width:100%;text-align:center;color:#ffdc72;text-shadow:0 .2cqw .15cqw #7d380c,0 0 1cqw orange;font-weight:1000;font-size:2cqw}
 @keyframes blink{to{filter:brightness(.7);box-shadow:none}}
 @keyframes raise{from{opacity:0;translate:0 2cqw}70%{translate:0 -.5cqw}}
-.coin.past{opacity:1;scale:1;filter:brightness(.55);box-shadow:none}
-.coin.past b,.coin.hole b{visibility:hidden}
-.coin.gold{filter:none;box-shadow:0 0 1cqw #ffc83288}
-.coin.gold:before{content:'';position:absolute;inset:0;border-radius:50%;background-size:700% 470%;background-position:0 67.57%;animation:stamp .34s ease-out}
 @keyframes stamp{from{transform:rotateY(90deg)}70%{scale:1.13}}
-.coin.hole{box-shadow:inset 0 0 0 .4cqw #785139,0 0 1cqw #2b1d30;background:repeating-linear-gradient(#100d15 0 .45cqw,#312538 .45cqw .62cqw);scale:.97}
-.coin.hole:before{content:'';position:absolute;inset:.4cqw;border-radius:50%;box-shadow:inset 0 1cqw 1cqw #000}
 .bus{background-position:100% 0;height:32.16cqw;border-radius:1cqw;clip-path:polygon(12% 0,88% 0,90% 73%,97% 74%,97% 81%,90% 81%,88% 97%,81% 100%,19% 100%,12% 97%,10% 81%,3% 81%,3% 74%,10% 73%);filter:brightness(1.22)}
 .collision .bus{display:block;animation:impact 1.32s linear both}
 @keyframes impact{from{translate:0 -34cqw}39%{translate:0 -4cqw}to{translate:0 62cqw}}
@@ -125,7 +115,6 @@ footer .glass,header .glass{background:#382d42bf}
 .stats>div:first-child{min-width:5.7cqw}
 .seal{display:block;width:4.2cqw;height:4.2cqw;right:.45cqw;background:none}
 .seal svg{display:block;width:100%;height:100%}
-.coin b{font-size:1.55cqw;width:6.4cqw}
 .gate span{font-size:1.7cqw}
 #take{font-size:1.06cqw}
 #take span{font-size:1.45cqw;margin-top:.5cqw}
@@ -143,3 +132,20 @@ footer .glass,header .glass{background:#382d42bf}
  .left button{font-size:2.4vw}
  #take{font-size:2.5vw}#take span{font-size:3.1vw}
 }
+/* One vector cover per lane. The rim stays in place when the lid opens. */
+.coin{position:absolute;top:24.32cqw;left:calc(3.64cqw + var(--n)*16.05cqw);width:8.95cqw;aspect-ratio:1;border-radius:50%;box-shadow:0 .32cqw 0 #211524,0 .55cqw .8cqw #100c1f99;display:grid;place-items:center;transition:box-shadow .25s,filter .25s}
+.coin svg{position:absolute;inset:0;width:100%;height:100%}
+.coin b{position:relative;font-size:1.75cqw;letter-spacing:-.05em;font-weight:800;font-variant-numeric:tabular-nums;color:#fff4d8;text-shadow:0 .14cqw .2cqw #140b0b}
+.coin.next{box-shadow:0 0 .24cqw .14cqw #fff1bb,0 0 1.65cqw .25cqw #ffa64b88}
+.coin.next svg{filter:brightness(1.19)}
+.coin.past{filter:brightness(.6)}
+.coin.past b,.coin.hole b,.coin .pit,.coin.hole .lid{display:none}
+.coin.hole .pit{display:block}
+.coin.gold{filter:none;box-shadow:0 0 1cqw #ffc83288}
+.coin.gold svg{filter:sepia(1) saturate(3.3) brightness(1.17);animation:stamp .34s ease-out}
+.coin.gold:after{content:"";position:absolute;width:22%;height:11%;border:solid #ffe69c;border-width:0 0 .5cqw .5cqw;transform:translateY(-13%) rotate(-45deg)}
+.remaining{padding:.44cqw .32cqw .75cqw;line-height:1.1;font-size:.92cqw}
+.remaining b{margin:0 .43cqw}
+#go{font-size:1.72cqw}
+@media(orientation:portrait){.remaining{font-size:1.82vw;padding:.96vw .4vw 1.5vw}.remaining b{margin:0 1vw}#go{font-size:3.75vw}}
+@media(prefers-reduced-motion:reduce){.coin.gold svg{animation:none}}
