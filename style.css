@@ -7,7 +7,7 @@ button:enabled:active{scale:.97}
 button:focus-visible{outline:2px solid #fff}
 main{width:min(100vw,177.78dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size;background:#403649;isolation:isolate}
 #world{position:absolute;inset:0;transition:translate .58s ease-in-out}
-.park,.road,.coin,#hero div,.seal{background-image:url(park.png);background-size:102.56cqw 58.89cqw;background-repeat:no-repeat}
+.park,.road,.coin,#hero div{background-image:url(park.png);background-size:102.56cqw 58.89cqw;background-repeat:no-repeat}
 .park{position:absolute;inset:0 auto 0 0;width:28.9cqw;background-position:-.85cqw -.98cqw}
 .park:before,.park:after{content:'';position:absolute;left:0;width:100%;height:100%;background:inherit}
 .park:before{clip-path:polygon(0 3%,26% 3%,26% 11%,0 11%,0 3%,28% 3%,96% 3%,96% 10%,28% 10%);background-position:-.85cqw -5.9cqw}
@@ -54,7 +54,7 @@ dialog{background:#302837ed;color:#fff;border:1px solid #fff3;width:min(470px,90
 dialog::backdrop{background:#13101bb0;backdrop-filter:blur(4px)}
 h2{margin:0 0 1em}.close{position:absolute;top:14px;right:20px;font-size:26px}
 article button,article p.entry{display:block;width:100%;background:#ffffff12;margin:.5em 0;border-radius:12px;padding:.7em}
-@media(orientation:portrait){body{background:#241e2a}main{overflow:visible}footer{top:calc(100% + 3vw);left:3vw;right:3vw;grid-template-columns:32vw 10vw 28vw 14vw;grid-template-rows:16vw 13vw;gap:2vw;font-size:3vw}.info,.bet{padding:1.5vw;font-size:1.8vw}.bet b,.info b,#potential,.bet div:first-child button{line-height:7vw;font-size:3vw;width:auto}.bet b{width:15vw}.bet div:first-child button{width:6vw;height:7vw}#chips{font-size:1.9vw}#take,#go{font-size:3vw;grid-row:2;grid-column:span 2}#auto{grid-row:1;grid-column:4;font-size:6vw}header{top:-13vw;font-size:2.35vw}.stats{width:26vw;left:32vw;height:8vw;font-size:1.7vw}.stats strong,#dice{font-size:3vw}.seal{display:none}.right button,.right .icon{height:8vw;width:auto;font-size:2.5vw;padding:1vw}.left{gap:1vw}.left b{display:none}.left button{font-size:2.7vw}output{font-size:3vw}}
+@media(orientation:portrait){body{background:#241e2a}main{overflow:visible}footer{top:calc(100% + 3vw);left:3vw;right:3vw;grid-template-columns:32vw 10vw 28vw 14vw;grid-template-rows:16vw 13vw;gap:2vw;font-size:3vw}.info,.bet{padding:1.5vw;font-size:1.8vw}.bet b,.info b,#potential,.bet div:first-child button{line-height:7vw;font-size:3vw;width:auto}.bet b{width:15vw}.bet div:first-child button{width:6vw;height:7vw}#chips{font-size:1.9vw}#take,#go{font-size:3vw;grid-row:2;grid-column:span 2}#auto{grid-row:1;grid-column:4;font-size:6vw}header{top:-13vw;font-size:2.35vw}.stats{width:26vw;left:32vw;height:8vw;font-size:1.7vw}.stats strong,#dice{font-size:3vw}.right button,.right .icon{height:8vw;width:auto;font-size:2.5vw;padding:1vw}.left{gap:1vw}.left b{display:none}.left button{font-size:2.7vw}output{font-size:3vw}}
 @media(prefers-reduced-motion:reduce){#world,#hero,.coin{transition:none}#hero.hop div{animation:none}}
 .park:before,.park:after{clip-path:none;mask-image:linear-gradient(transparent,#000 12% 88%,transparent)}
 .park:before{left:3cqw;top:1.75cqw;width:22.6cqw;height:3.34cqw;background-position:-3.85cqw -6.7cqw}
@@ -118,3 +118,28 @@ header,footer{z-index:2}
 header{background:linear-gradient(90deg,transparent 18%,#24182e75,transparent);border-radius:2cqw}
 footer .glass,header .glass{background:#382d42bf}
 @media(prefers-reduced-motion:reduce){.passing{animation:none;translate:0 -11cqw}.clear .passing,.collision .bus,#hero.fall div{display:none}#hero.running div,.safe .stopped,.safe .gate,.gate:before,.gate:after,.coin.gold:before{animation:none}#world,#hero{transition:none}}
+
+.road{width:374cqw}
+#world{width:405cqw}
+.stats{width:23cqw;left:34.85cqw;height:4.7cqw;gap:3.3cqw;font-size:.95cqw}
+.stats>div:first-child{min-width:5.7cqw}
+.seal{display:block;width:4.2cqw;height:4.2cqw;right:.45cqw;background:none}
+.seal svg{display:block;width:100%;height:100%}
+.coin b{font-size:1.55cqw;width:6.4cqw}
+.gate span{font-size:1.7cqw}
+#take{font-size:1.06cqw}
+#take span{font-size:1.45cqw;margin-top:.5cqw}
+#modal article{overflow-wrap:anywhere}
+#modal table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#modal td,#modal th{padding:7px 4px;border-bottom:1px solid #fff2}
+#modal h3{margin:1em 0 .4em;color:#ffda8a}
+#modal p{margin:.5em 0 1em}
+#modal article button{background:#ffffff1a}
+#modal article .notice{color:#ffe5a9}
+@media(orientation:portrait){
+ .stats{left:23vw;width:38vw;height:10vw;gap:2vw;font-size:2.1vw;padding-left:1.4vw}
+ .stats>div:first-child{min-width:11vw}
+ .seal{width:9vw;height:9vw}
+ .left button{font-size:2.4vw}
+ #take{font-size:2.5vw}#take span{font-size:3.1vw}
+}
